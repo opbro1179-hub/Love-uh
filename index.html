@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Only For Yuv 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background: linear-gradient(135deg,#ff99cc,#ff4da6,#ff1a75,#cc0066);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+position:relative;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Glow lights */
+.glow{
+position:absolute;
+width:200px;
+height:200px;
+background:radial-gradient(circle,rgba(255,255,255,0.4),transparent);
+border-radius:50%;
+animation:moveGlow 12s linear infinite;
+}
+
+@keyframes moveGlow{
+0%{transform:translate(-20%, -20%);}
+50%{transform:translate(120%, 120%);}
+100%{transform:translate(-20%, -20%);}
+}
+
+/* Hearts & flowers */
+.effect{
+position:absolute;
+pointer-events:none;
+z-index:1;
+}
+
+.heart, .flower{
+position:absolute;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+/* Screens */
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:40px;
+z-index:2;
+}
+
+.screen.active{
+display:flex;
+animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(1.1);}
+to{opacity:1;transform:scale(1);}
+}
+
+/* Big Text */
+h1{
+font-size:75px;
+margin-bottom:25px;
+text-shadow:0 0 25px white;
+}
+
+p{
+font-size:34px;
+max-width:900px;
+line-height:1.6;
+margin-bottom:40px;
+}
+
+/* Button */
+button{
+padding:20px 60px;
+font-size:28px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff0066;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 20px white;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Final big heart */
+.big-heart{
+font-size:230px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="effect" id="effect"></div>
+
+<!-- Step 1 -->
+<div class="screen active" id="s1">
+<h1>Only For Yuv 💖</h1>
+<p>This cute little surprise is just for you 🥺✨</p>
+<button onclick="show(2)">Start 💕</button>
+</div>
+
+<!-- Step 2 -->
+<div class="screen" id="s2">
+<h1>Listen Baby 💗</h1>
+<p>
+You are not just my boyfriend…<br>
+You are my comfort, my happiness, my safe place 💞
+</p>
+<button onclick="show(3)">Next 🌸</button>
+</div>
+
+<!-- Step 3 -->
+<div class="screen" id="s3">
+<h1>No More Jealousy 🥹</h1>
+<p>
+There is no competition.<br>
+No second option.<br>
+I choose you. Every single day 💘
+</p>
+<button onclick="show(4)">Next 💌</button>
+</div>
+
+<!-- Step 4 -->
+<div class="screen" id="s4">
+<h1>One Question 💓</h1>
+<p>Will you forgive me now? 🥺❤️</p>
+<button onclick="show(5)">Yes, I Forgive You 💞</button>
+</div>
+
+<!-- Step 5 Final -->
+<div class="screen" id="s5">
+<div class="big-heart">💖</div>
+<h1>I Love You Yuv 💗</h1>
+<p>
+Thank you for staying.<br>
+Thank you for loving me.<br>
+Thank you for being mine 💍✨<br><br>
+You mean more to me than words can say 🥹💞
+</p>
+</div>
+
+<script>
+function show(num){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById("s"+num).classList.add("active");
+}
+
+/* Create falling hearts & flowers */
+const container = document.getElementById("effect");
+
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+container.appendChild(heart);
+}
+
+for(let i=0;i<20;i++){
+let flower=document.createElement("div");
+flower.className="flower";
+flower.innerHTML="🌸";
+flower.style.left=Math.random()*100+"vw";
+flower.style.animationDuration=(Math.random()*5+5)+"s";
+container.appendChild(flower);
+}
+</script>
+
+</body>
+</html>
